@@ -1,5 +1,5 @@
 import "../css/footer.css";
-import footerBg from "../assets/footer.png"
+import footerBg from "../assets/footer3.png"
 
 const SECTIONS = [
     { label: "Inicio", href: "/index" },
@@ -11,8 +11,8 @@ const SECTIONS = [
     { label: "Mascotas", href: "/encontrando_patitas" },
     { label: "Perfil", href: "/perfil" },
     { label: "Contacto", href: "/contacto" },
-    { label: "Politicas de privacidad", href: "/politica_de_privacidad" },
     { label: "Terminos y condiciones", href: "/terminos_y_condiciones" },
+    { label: "Politicas de privacidad", href: "/politica_de_privacidad" },
     { label: "Reportar un problema", href: "/reportar_problema" },
 ];
 
@@ -23,12 +23,13 @@ export default function Footer() {
             style={{
                 backgroundImage: `linear-gradient(to right, rgba(10, 22, 28, 0.08) 0%, rgba(10, 22, 28, 0.07) 60%, rgba(10, 22, 28, 0.74) 100%), url(${footerBg})`,
                 backgroundSize: "cover",
-                backgroundPosition: "left center",
+                backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
             }}
             aria-label="Pie de página"
         >
             <div className="">
+
                 <div className="footer__inner">
 
                     <nav className="footer__nav" aria-label="Secciones del sitio">
