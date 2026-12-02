@@ -203,8 +203,7 @@ export const EditarPerfil: React.FC<EditarPerfilProps> = ({
                         <option value="PERFIL_PUBLICO">
                             Perfil Público (Comercio / Servicio / Emprendimiento)
                         </option>
-                        <option value="ADMIN">Administrador</option>
-                        <option value="SUPER_ADMIN">Super Administrador</option>
+
                     </select>
                 </div>
 

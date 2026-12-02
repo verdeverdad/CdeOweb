@@ -24,6 +24,10 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onRegisterSuccess, o
     repetirPassword: '',
     localidad: '' as Localidad,
     role: 'VECINO' as Role,
+    descripcion: '',
+    instagram: '',
+    facebook: '',
+    tiktok: '',
   });
   const [fotoSeleccionada, setFotoSeleccionada] = useState<{
     archivo: File;
@@ -32,7 +36,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onRegisterSuccess, o
   const [fotoEnRecorte, setFotoEnRecorte] = useState<File | null>(null);
   const [enviando, setEnviando] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -108,6 +112,8 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onRegisterSuccess, o
       return;
     }
 
+
+
     try {
       setEnviando(true);
       const formDataEnvio = new FormData();
@@ -118,6 +124,13 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onRegisterSuccess, o
       formDataEnvio.append('localidad', formData.localidad);
       formDataEnvio.append('role', formData.role);
 
+      if (formData.role === 'PERFIL_PUBLICO') {
+        formDataEnvio.append('descripcion', formData.descripcion);
+        formDataEnvio.append('instagram', formData.instagram);
+        formDataEnvio.append('facebook', formData.facebook);
+        formDataEnvio.append('tiktok', formData.tiktok);
+      }
+
       if (fotoSeleccionada) {
         formDataEnvio.append('foto', fotoSeleccionada.archivo);
       }
@@ -125,6 +138,7 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onRegisterSuccess, o
       const response = await fetch(`${API_URL}/api/users/register`, {
         method: 'POST',
         body: formDataEnvio,
+        credentials: 'include',
       });
 
       const data = await response.json();
@@ -294,11 +308,59 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onRegisterSuccess, o
           >
             <option value="VECINO">Vecino</option>
             <option value="PERFIL_PUBLICO">Perfil Público (Comercio / Servicio / Emprendimiento)</option>
-            <option value="ADMIN">Administrador</option>
-            <option value="SUPER_ADMIN">Super Administrador</option>
+
           </select>
         </div>
+        {formData.role === 'PERFIL_PUBLICO' && (
+          <>
+            <div className="form-group">
+              <label htmlFor="descripcion">Descripción</label>
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                placeholder="Contanos sobre tu comercio, servicio o emprendimiento"
+                value={formData.descripcion}
+                onChange={handleChange}
+              />
+            </div>
 
+            <div className="form-group">
+              <label htmlFor="instagram">Instagram</label>
+              <input
+                type="url"
+                id="instagram"
+                name="instagram"
+                placeholder="https://instagram.com/..."
+                value={formData.instagram}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="facebook">Facebook</label>
+              <input
+                type="url"
+                id="facebook"
+                name="facebook"
+                placeholder="https://facebook.com/..."
+                value={formData.facebook}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="tiktok">TikTok</label>
+              <input
+                type="url"
+                id="tiktok"
+                name="tiktok"
+                placeholder="https://tiktok.com/@..."
+                value={formData.tiktok}
+                onChange={handleChange}
+              />
+            </div>
+          </>
+        )}
         <button type="submit" className="submit-btn" disabled={enviando}>
           {enviando ? 'Registrando…' : 'Registrarse'}
         </button>

@@ -13,6 +13,7 @@ import BotonFlotante from './components/botonFlotante'
 import OficiosYServicios from './pages/oficios_y_servicios'
 import Comunidad from './pages/la_comunidad'
 import Footer from './components/footer'
+import PerfilPublico from './pages/perfil_publico'
 
 function App() {
   return (
@@ -33,6 +34,8 @@ function App() {
         <Route path="/publicaciones/:id" element={<Post />} />
         <Route path="/crearPost" element={<CrearPost />} />
         <Route path="/perfil" element={<Perfil />} />
+        <Route path="/perfil_publico/:id" element={<PerfilPublico />}
+        />
       </Routes>
       <Footer></Footer>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import type { Post as PostType } from "../types";
 import EditarPost from "../components/editarPost";
 import CarruselFotos from "../components/CarruselFotos";
@@ -344,7 +344,16 @@ export default function Post() {
                                     <div className="small text-muted">
                                         <p className="mb-1">
                                             <strong>Publicado por:</strong>{" "}
-                                            {publicacion.author?.nombre || "Usuario"}
+                                            {publicacion.author?.role === "PERFIL_PUBLICO" ? (
+                                                <Link
+                                                    to={`/perfil_publico/${publicacion.author.id}`}
+                                                    className="fw-semibold text-decoration-none"
+                                                >
+                                                    {publicacion.author.nombre}
+                                                </Link>
+                                            ) : (
+                                                publicacion.author?.nombre || "Usuario"
+                                            )}
                                         </p>
                                         <p className="mb-1">
                                             <strong>Fecha:</strong> {formatearFecha(publicacion.fecha)}

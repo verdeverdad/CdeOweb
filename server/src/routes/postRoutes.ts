@@ -57,6 +57,7 @@ router.get('/mis-publicaciones', verificarToken, async (req: AuthRequest, res) =
 });
 
 
+
 // Obtener una publicación por su ID
 router.get('/:id', async (req, res) => {
   try {
@@ -70,6 +71,7 @@ router.get('/:id', async (req, res) => {
             id: true,
             nombre: true,
             telefono: true,
+            role: true,
           },
         },
       },
