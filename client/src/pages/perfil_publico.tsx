@@ -3,7 +3,10 @@ import { useParams } from 'react-router-dom';
 import '../css/perfil.css';
 import MostrarPublicaciones from '../components/MostrarPubliaciones';
 import type { Post } from '../types';
-
+import instagram from "../assets/Instagram.png";
+import facebook from "../assets/Facebook.png";
+import whatsapp from "../assets/WhatsApp.png"
+import VolverAtras from '../components/BackButton';
 type PublicPost = Post & { authorId: string };
 
 interface PerfilPublicoData {
@@ -14,12 +17,14 @@ interface PerfilPublicoData {
     instagram: string | null;
     facebook: string | null;
     tiktok: string | null;
+
     user: {
         id: string;
         nombre: string;
         localidad: string;
         fotoUrl: string | null;
         role: string;
+        telefono: string | null;
     };
 }
 
@@ -28,6 +33,15 @@ const rawApiUrl =
     'https://cdeoweb.onrender.com';
 
 const API_URL = rawApiUrl.trim().replace(/\/+$/, '');
+
+const obtenerNumeroWhatsApp = (telefono: string) => {
+    const digitos = telefono.replace(/\D/g, '');
+
+    if (digitos.startsWith('598')) return digitos;
+    if (digitos.startsWith('09')) return `598${digitos.slice(1)}`;
+
+    return digitos;
+};
 
 const PerfilPublico: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -140,8 +154,10 @@ const PerfilPublico: React.FC = () => {
         );
     }
 
-    return (
-        <div className="auth-container">
+    return (<>
+        <VolverAtras></VolverAtras>
+        <div className="auth-container mt-1">
+
             <div className="auth-card" style={{ maxWidth: '900px' }}>
                 {perfil.user.fotoUrl && (
                     <img
@@ -163,39 +179,99 @@ const PerfilPublico: React.FC = () => {
                     {perfil.user.localidad.replaceAll('_', ' ')}
                 </p>
 
-                <div
-                    className="user-info"
-                    style={{ marginBottom: '1.5rem', textAlign: 'left' }}
-                >
-                    {perfil.user.role && (
-                        <p>
-                            <strong>Tipo de usuario:</strong> {perfil.user.role}
-                        </p>
-                    )}
-                </div>
 
                 {perfil.descripcion && (
                     <section style={{ width: '100%', marginBottom: '1.5rem', marginTop: '2rem' }}>
                         <h3>Sobre nosotros</h3>
-                        <p>{perfil.descripcion}</p>
+                        <p style={{ textAlign: 'center' }}>{perfil.descripcion}</p>
                     </section>
                 )}
 
-                <section style={{ width: '100%', marginBottom: '1.5rem', marginTop: '2rem' }}>
+                <section style={{ width: '100%', marginBottom: '1.5rem', marginTop: '2rem', justifyContent: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <h3>Redes y contacto</h3>
 
                     {perfil.instagram && (
                         <p>
-                            <a href={perfil.instagram} target="_blank" rel="noopener noreferrer">
-                                Instagram
+                            <a
+                                href={perfil.instagram}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                    display: "inline-flex",
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    gap: "4px",
+                                    textDecoration: "none",
+                                    color: "inherit",
+                                }}
+                            >
+                                <img
+                                    src={instagram}
+                                    alt="Instagram"
+                                    style={{
+                                        width: "50px",
+                                        height: "50px",
+                                        objectFit: "contain",
+                                    }}
+                                />
+                                <span style={{ fontSize: "0.85rem", fontWeight: "bold" }}>Instagram</span>
+                            </a>
+                        </p>
+                    )}
+                    {perfil.facebook && (
+                        <p>
+                            <a
+                                href={perfil.facebook}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                    display: "inline-flex",
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    gap: "4px",
+                                    textDecoration: "none",
+                                    color: "inherit",
+                                }}
+                            >
+                                <img
+                                    src={facebook}
+                                    alt="Facebook"
+                                    style={{
+                                        width: "50px",
+                                        height: "50px",
+                                        objectFit: "contain",
+                                    }}
+                                />
+                                <span style={{ fontSize: "0.85rem", fontWeight: "bold" }}>Facebook</span>
                             </a>
                         </p>
                     )}
 
-                    {perfil.facebook && (
+                    {perfil.user.telefono && (
                         <p>
-                            <a href={perfil.facebook} target="_blank" rel="noopener noreferrer">
-                                Facebook
+                            <a
+                                href={`https://wa.me/${obtenerNumeroWhatsApp(perfil.user.telefono ?? '')}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                style={{
+                                    display: "inline-flex",
+                                    flexDirection: "row",
+                                    alignItems: "center",
+                                    gap: "4px",
+                                    textDecoration: "none",
+                                    color: "inherit",
+                                }}
+                            >
+                                <img
+                                    src={whatsapp}
+                                    alt="whatsapp"
+                                    style={{
+                                        width: "50px",
+                                        height: "50px",
+                                        objectFit: "contain",
+                                    }}
+                                />
+                                <span style={{ fontSize: "0.85rem", fontWeight: "bold" }}>WhatsApp</span>
                             </a>
                         </p>
                     )}
@@ -238,6 +314,7 @@ const PerfilPublico: React.FC = () => {
                 </section>
             </div>
         </div>
+    </>
     );
 };
 

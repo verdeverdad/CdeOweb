@@ -7,7 +7,7 @@ import { RegisterForm } from '../components/registro';
 import { UserProfile } from '../components/perfi_usuario';
 import { EditarPerfil } from '../components/editar_perfil';
 
-import type { User, UserData } from '../types';
+import type { User } from '../types';
 import VolverAtras from '../components/BackButton';
 
 export const Perfil: React.FC = () => {
@@ -16,16 +16,12 @@ export const Perfil: React.FC = () => {
     const [isEditing, setIsEditing] = useState<boolean>(false);
     const [isCheckingSession, setIsCheckingSession] = useState(true);
 
-    const handleLoginSuccess = (userData: UserData) => {
-        setUser({
-            userData
-        });
+    const handleLoginSuccess = (user: User) => {
+        setUser(user);
     };
 
-    const handleRegisterSuccess = (userData: UserData) => {
-        setUser({
-            userData
-        });
+    const handleRegisterSuccess = (user: User) => {
+        setUser(user);
     };
 
 
@@ -86,6 +82,16 @@ export const Perfil: React.FC = () => {
                         rol: data.user.role,
                         fotoUrl: data.user.fotoUrl,
                     },
+                ...(data.profile
+                    ? {
+                        publicProfile: {
+                            descripcion: data.profile.descripcion ?? '',
+                            instagram: data.profile.instagram ?? '',
+                            facebook: data.profile.facebook ?? '',
+                            googleMaps: data.profile.googleMaps ?? '',
+                        },
+                    }
+                    : {}),
                 });
             } catch (error) {
                 console.error('Error al recuperar la sesión:', error);

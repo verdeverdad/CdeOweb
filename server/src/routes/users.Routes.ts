@@ -139,7 +139,8 @@ router.post('/register', upload.single('foto'), async (req, res) => {
             }
           }
         })
-      }
+      },
+      include: { profile: true }
     });
 
     const token = jwt.sign(
@@ -169,7 +170,8 @@ router.post('/register', upload.single('foto'), async (req, res) => {
       telefono: user.telefono,
       localidad: user.localidad,
       role: user.role,
-      fotoUrl: user.fotoUrl
+      fotoUrl: user.fotoUrl,
+      profile: user.profile
     });
 
   } catch (error) {
@@ -189,7 +191,8 @@ router.post('/login', async (req, res) => {
 
   try {
     const user = await prisma.user.findUnique({
-      where: { email }
+      where: { email },
+      include: { profile: true }
     });
 
     if (!user) {
@@ -238,7 +241,8 @@ router.post('/login', async (req, res) => {
         localidad: user.localidad,
         role: user.role,
         fotoUrl: user.fotoUrl
-      }
+      },
+      profile: user.profile
     });
 
   } catch (error) {
@@ -264,7 +268,15 @@ router.get('/me', verificarToken, async (req, res) => {
         telefono: true,
         localidad: true,
         role: true,
-        fotoUrl: true
+        fotoUrl: true,
+        profile: {
+          select: {
+            descripcion: true,
+            instagram: true,
+            facebook: true,
+            googleMaps: true
+          }
+        }
       }
     });
 
@@ -274,7 +286,10 @@ router.get('/me', verificarToken, async (req, res) => {
       });
     }
 
-    return res.status(200).json({ user });
+    return res.status(200).json({
+      user,
+      profile: user.profile
+    });
   } catch (error) {
     console.error('Error al consultar la sesión:', error);
 
@@ -298,7 +313,8 @@ router.get('/perfil-publico/:id', async (req, res) => {
             nombre: true,
             localidad: true,
             fotoUrl: true,
-            role: true
+            role: true,
+            telefono: true
           }
         }
       }

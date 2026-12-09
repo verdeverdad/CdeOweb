@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { UserData } from '../types';
+import type { User } from '../types';
 
 const rawApiUrl =
   import.meta.env.VITE_API_URL ||
@@ -8,7 +8,7 @@ const rawApiUrl =
 const API_URL = rawApiUrl.trim().replace(/\/+$/, "");
 
 interface LoginFormProps {
-  onLoginSuccess: (userData: UserData) => void;
+  onLoginSuccess: (user: User) => void;
   onSwitchToRegister: () => void;
 }
 
@@ -49,13 +49,25 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onLoginSuccess, onSwitchTo
       }
 
       onLoginSuccess({
-        id: data.user.id,
-        nombre: data.user.nombre,
-        email: data.user.email,
-        telefono: data.user.telefono,
-        localidad: data.user.localidad,
-        rol: data.user.role,
-        fotoUrl: data.user.fotoUrl,
+        userData: {
+          id: data.user.id,
+          nombre: data.user.nombre,
+          email: data.user.email,
+          telefono: data.user.telefono,
+          localidad: data.user.localidad,
+          rol: data.user.role,
+          fotoUrl: data.user.fotoUrl,
+        },
+        ...(data.profile
+          ? {
+              publicProfile: {
+                descripcion: data.profile.descripcion ?? '',
+                instagram: data.profile.instagram ?? '',
+                facebook: data.profile.facebook ?? '',
+                googleMaps: data.profile.googleMaps ?? '',
+              },
+            }
+          : {}),
       });
 
     } catch (error) {

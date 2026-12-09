@@ -14,7 +14,15 @@ export const EditarPerfil: React.FC<EditarPerfilProps> = ({
     onSave,
     onCancel,
 }) => {
-    const [formData, setFormData] = useState<User>(user);
+    const [formData, setFormData] = useState<User>(() => ({
+        ...user,
+        publicProfile: {
+            descripcion: user.publicProfile?.descripcion ?? '',
+            instagram: user.publicProfile?.instagram ?? '',
+            facebook: user.publicProfile?.facebook ?? '',
+            googleMaps: user.publicProfile?.googleMaps ?? '',
+        },
+    }));
     const [fotoEnRecorte, setFotoEnRecorte] = useState<File | null>(null);
     const [fotoNueva, setFotoNueva] = useState<File | null>(null);
     const [vistaPrevia, setVistaPrevia] = useState<string | null>(null);

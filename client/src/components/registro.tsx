@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import type { UserData } from '../types';
+import type { User } from '../types';
 import type { Role } from '../types';
 import { Localidad } from '../types';
 import RecortadorFoto from './RecortarFoto';
@@ -9,7 +9,7 @@ const rawApiUrl =
   "https://cdeoweb.onrender.com";
 
 interface RegisterFormProps {
-  onRegisterSuccess: (userData: UserData) => void;
+  onRegisterSuccess: (user: User) => void;
   onSwitchToLogin: () => void;
 }
 
@@ -149,13 +149,25 @@ export const RegisterForm: React.FC<RegisterFormProps> = ({ onRegisterSuccess, o
       }
 
       onRegisterSuccess({
-        id: data.id,
-        nombre: data.nombre,
-        email: data.email,
-        localidad: data.localidad,
-        telefono: data.telefono,
-        rol: data.role,
-        fotoUrl: data.fotoUrl,
+        userData: {
+          id: data.id,
+          nombre: data.nombre,
+          email: data.email,
+          localidad: data.localidad,
+          telefono: data.telefono,
+          rol: data.role,
+          fotoUrl: data.fotoUrl,
+        },
+        ...(data.profile
+          ? {
+              publicProfile: {
+                descripcion: data.profile.descripcion ?? '',
+                instagram: data.profile.instagram ?? '',
+                facebook: data.profile.facebook ?? '',
+                googleMaps: data.profile.googleMaps ?? '',
+              },
+            }
+          : {}),
       });
     } catch (error) {
       console.error('Error al registrar usuario:', error);
