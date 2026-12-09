@@ -4,11 +4,27 @@ import type { Post as PostType } from "../types";
 import EditarPost from "../components/editarPost";
 import CarruselFotos from "../components/CarruselFotos";
 import VolverAtras from "../components/BackButton";
+import { useNavigate, useLocation } from "react-router-dom";
 
 interface UsuarioActual {
     id: string;
     rol: string;
 }
+
+interface LocationState {
+    from?: string;
+}
+
+const RUTAS_CATEGORIAS: Record<string, string> = {
+    CULTURA: "/cultura",
+    MERCADO: "/mercado",
+    COMUNIDAD: "/comunidad",
+    OFICIOS_Y_SERVICIOS: "/oficios_y_servicios",
+    VIAJES: "/viajes",
+    ENCONTRANDO_PATITAS: "/encontrando_patitas",
+}
+
+
 
 const coloresCategoria: Record<PostType["categoria"], string> = {
     MERCADO: "var(--rosa)",
@@ -55,6 +71,10 @@ export default function Post() {
     const [usuarioActual, setUsuarioActual] = useState<UsuarioActual | null>(null);
     const [editando, setEditando] = useState(false);
     const [imgAmpliada, setImgAmpliada] = useState<string | null>(null);
+
+    const navigate = useNavigate();
+    const location = useLocation();
+    const state = location.state as LocationState | null;
 
     useEffect(() => {
         if (!id) {
@@ -127,6 +147,18 @@ export default function Post() {
         consultarSesion();
     }, []);
 
+    const obtenerRutaCategoria = (): string => {
+        if (state?.from) {
+            return state.from;
+        }
+
+        const claveCategoria = publicacion?.categoria?.toUpperCase();
+        if (claveCategoria && claveCategoria in RUTAS_CATEGORIAS) {
+            return RUTAS_CATEGORIAS[claveCategoria];
+        }
+
+        return "/";
+    };
     const eliminarPublicacion = async () => {
         const confirmar = window.confirm(
             "¿Estás segura de que querés eliminar esta publicación? Esta acción no se puede deshacer."
@@ -145,6 +177,7 @@ export default function Post() {
                     method: "DELETE",
                     credentials: "include",
                 }
+
             );
             const data = await response.json();
 
@@ -153,8 +186,8 @@ export default function Post() {
                     data.error || "No se pudo eliminar la publicación."
                 );
             }
-
-            window.location.href = "/";
+            alert("Publicación eliminada exitosamente.");
+            navigate(obtenerRutaCategoria(), { replace: true });
         } catch (error) {
             console.error("Error al eliminar la publicación:", error);
             window.alert(

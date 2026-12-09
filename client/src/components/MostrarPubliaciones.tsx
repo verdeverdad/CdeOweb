@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Post, Categoría } from "../types";
-import { Link } from "react-router-dom";
 import CarruselFotos from "../components/CarruselFotos";
+import { Link, useLocation } from "react-router-dom";
 
 // Definición de las Props (usamos tu Enum de Categoría)
 interface MostrarPublicacionesProps {
@@ -19,6 +19,7 @@ const coloresCategoria: Record<Categoría, string> = {
   VIAJES: "var(--verde)",
   ENCONTRANDO_PATITAS: "var(--violeta)",
 };
+
 
 const formatearFecha = (fecha?: string | null) => {
   if (!fecha) return "";
@@ -48,6 +49,9 @@ export default function MostrarPublicaciones({
   const [publicaciones, setPublicaciones] = useState<Post[]>(publicacionesExternas ?? []);
   const [loading, setLoading] = useState(cargandoExternamente ?? true);
   const [imgAmpliada, setImgAmpliada] = useState<string | null>(null);
+
+  const location = useLocation();
+  const rutaActual = location.pathname + location.search;
 
   useEffect(() => {
     if (publicacionesExternas !== undefined) return;
@@ -165,11 +169,13 @@ export default function MostrarPublicaciones({
                             .map((localidad) => localidad.replaceAll('_', ' '))
                             .join(', ')
                           : 'Sin localidad especificada'}</small>
+
                     </div>
 
                     <h5 className="card-title fw-bold">
                       <Link
                         to={`/publicaciones/${post.id}`}
+                        state={{ from: rutaActual }}
                         className="text-decoration-none text-dark"
                       >
                         {post.titulo}
